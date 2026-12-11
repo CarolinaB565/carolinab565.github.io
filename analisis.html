@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Misiones Espaciales Históricas</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            margin-bottom: 20px;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .btn-volver:hover {
+            background-color: var(--secondary);
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .highlight-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+            color: #1e40af;
+        }
+
+        .grafica-card {
+            text-align: center;
+            margin-top: 20px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .grafica-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .grafica-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: left;
+        }
+
+        /* Estilos para móviles */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            section {
+                padding: 16px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-volver">← Volver al inicio</a>
+
+        <header>
+            <h1>Análisis de Datos: Misiones Espaciales Históricas</h1>
+            <p class="subtitle">Presentación de resultados para la familia</p>
+        </header>
+
+        <!-- Sección 1: La base de datos -->
+        <section>
+            <h2>1. La Base de Datos</h2>
+            <p>Para este análisis utilicé un registro histórico obtenido de Kaggle (<code>Space_Corrected.csv</code>). Este conjunto de datos contiene información completa sobre lanzamientos espaciales alrededor del mundo.</p>
+            <ul>
+                <li><strong>Tamaño del conjunto de datos:</strong> 4,324 filas y 9 columnas originales.</li>
+                <li><strong>Variables clave utilizadas:</strong> Nombre de la empresa, fecha de lanzamiento (Datum), estado de la misión y estado del cohete.</li>
+            </ul>
+        </section>
+
+        <!-- Sección 2: Mi hipótesis -->
+        <section>
+            <h2>2. Mi Hipótesis</h2>
+            <div class="highlight-box">
+                "La tasa de éxito de las misiones espaciales ha evolucionado positivamente a lo largo de las décadas, superando el 90% de éxito en las épocas recientes en comparación con los inicios de la exploración espacial."
+            </div>
+            <p>El objetivo fue comprobar si la tecnología y la experiencia acumulada a lo largo de los años realmente redujeron de forma drástica los fallos en los lanzamientos espaciales.</p>
+        </section>
+
+        <!-- Sección 3: Cómo lo resolví -->
+        <section>
+            <h2>3. Cómo lo resolví (Metodología sencilla)</h2>
+            <p>Utilicé Python y la librería <strong>Pandas</strong> para procesar la información paso a paso:</p>
+            <ol>
+                <li><strong>Carga y selección:</strong> Limpié los datos eliminando registros vacíos y seleccioné únicamente las columnas necesarias.</li>
+                <li><strong>Extracción de fechas:</strong> Extraje el año exacto de cada misión usando expresiones regulares y agrupé los registros por <strong>décadas</strong> (1950, 1960, etc.).</li>
+                <li><strong>Cálculo de proporciones:</strong> Agrupé los datos por década para calcular los porcentajes exactos de éxitos y fallos, además de analizar las empresas con mayor actividad y el estado actual de los cohetes.</li>
+            </ol>
+        </section>
+
+        <!-- Sección 4: Hallazgos y Gráficas -->
+        <section>
+            <h2>4. Mis Hallazgos y Gráficas</h2>
+            
+            <!-- Gráfica 1 -->
+            <p><strong>Hallazgo principal sobre la hipótesis:</strong> La evolución del porcentaje de éxito a lo largo del tiempo muestra un crecimiento impresionante desde los años 50.</p>
+            <div class="grafica-card">
+                <img src="grafica1.png" alt="Gráfica de tasa de éxito por década">
+                <div class="grafica-desc">
+                    <p><strong>Datos clave obtenidos:</strong></p>
+                    <ul>
+                        <li>Década de 1950: <strong>31.37%</strong> de éxito.</li>
+                        <li>Década de 1960: <strong>79.07%</strong> de éxito.</li>
+                        <li>A partir de 1970: <strong>92.69%</strong> (y se mantiene estable por encima del 90% hasta la actualidad, registrando 90.48% en la década de 2020).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <br>
+
+            <!-- Gráfica 2 -->
+            <p><strong>Volumen de lanzamientos por empresa:</strong></p>
+            <div class="grafica-card">
+                <img src="grafica2.png" alt="Gráfica de top empresas de lanzamientos">
+                <div class="grafica-desc">
+                    <p>El análisis demuestra qué agencias y compañías han tenido el mayor volumen histórico de lanzamientos espaciales, liderados por CASC y RVSN USSR.</p>
+                </div>
+            </div>
+
+            <br>
+
+            <!-- Gráfica 3 -->
+            <p><strong>Estado actual de los cohetes:</strong></p>
+            <div class="grafica-card">
+                <img src="grafica3.png" alt="Gráfica de estado de los cohetes">
+                <div class="grafica-desc">
+                    <p><strong>Datos clave obtenidos:</strong></p>
+                    <ul>
+                        <li>Cohetes retirados (StatusRetired): <strong>3,534</strong> cohetes (81.7%)</li>
+                        <li>Cohetes activos (StatusActive): <strong>790</strong> cohetes (18.3%)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Conclusión -->
+        <section>
+            <h2>5. Conclusión</h2>
+            <p><strong>¿Se cumplió la hipótesis?</strong> ¡Sí, totalmente!</p>
+            <p>Los datos demuestran de manera contundente que en los inicios de la carrera espacial (década de 1950), la tasa de éxito era baja (<strong>31.37%</strong>). Sin embargo, la tecnología mejoró rápidamente: para la década de 1960 subió al <strong>79.07%</strong>, y <strong>a partir de la década de 1970 superó de forma consistente el 90% de éxito</strong> (alcanzando un promedio histórico global de <strong>89.71%</strong>).</p>
+        </section>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <a href="index.html" class="btn-volver">← Volver al inicio</a>
+        </div>
+    </div>
+
+</body>
+</html>
